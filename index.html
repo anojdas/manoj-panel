@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Premium Admin Panel</title>
+<style>
+/* CSS from user code */
+body{
+  margin:0;
+  font-family:"Segoe UI",Arial,sans-serif;
+  background: linear-gradient(270deg,#ff6600,#33ff00,#3366ff);
+  background-size:600% 600%;
+  animation: gradientBG 25s ease infinite;
+  color:white;
+  text-align:center;
+}
+@keyframes gradientBG{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+.panel{
+  margin:40px auto;
+  padding:30px;
+  max-width:750px;
+  background: rgba(0,0,0,0.85);
+  border-radius:25px;
+  box-shadow: 0 0 80px rgba(255,255,255,0.6), 0 0 20px rgba(0,255,0,0.3) inset;
+  animation: panelGlow 3s infinite alternate;
+}
+@keyframes panelGlow{
+  0%{box-shadow: 0 0 80px rgba(255,255,255,0.6), 0 0 20px rgba(0,255,0,0.3) inset;}
+  50%{box-shadow: 0 0 100px rgba(255,255,255,0.8), 0 0 30px rgba(0,255,0,0.5) inset;}
+  100%{box-shadow: 0 0 80px rgba(255,255,255,0.6), 0 0 20px rgba(0,255,0,0.3) inset;}
+}
+h1{
+  font-size:36px;
+  font-weight:bold;
+  margin-bottom:25px;
+  text-transform:uppercase;
+  background: linear-gradient(90deg,#ff6600,#33ff00,#3366ff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow: 0 0 10px #fff;
+}
+.info-edit{
+  background: rgba(255,255,255,0.05);
+  padding:20px;
+  border-radius:20px;
+  margin-bottom:25px;
+  box-shadow:0 0 30px rgba(255,255,255,0.3);
+}
+.info-edit input{
+  width:90%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:12px;
+  border:none;
+  background: rgba(255,255,255,0.2);
+  color:white;
+  font-weight:bold;
+  box-shadow: inset 0 0 8px rgba(255,255,255,0.3);
+}
+.info-edit button{
+  padding:12px 25px;
+  margin-top:12px;
+  border:none;
+  border-radius:15px;
+  background: linear-gradient(90deg,#ff6600,#33ff00,#3366ff);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.4s;
+  box-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+.info-edit button:hover{
+  transform: scale(1.1);
+  box-shadow:0 0 30px rgba(255,255,255,0.8);
+}
+.submissions{
+  margin-top:25px;
+}
+.submission-item{
+  background: rgba(255,255,255,0.05);
+  padding:14px;
+  border-radius:15px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  transition:0.3s;
+  box-shadow:0 0 15px rgba(255,255,255,0.2);
+}
+.submission-item:hover{
+  transform:scale(1.02);
+  box-shadow:0 0 25px rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.1);
+}
+.submission-item button{
+  padding:8px 14px;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+  margin-left:5px;
+  color:white;
+}
+.delete-btn{
+  background: #ff3333;
+}
+.send-btn{
+  background: #00cc44;
+}
+.submission-item button:hover{
+  transform: scale(1.1);
+  box-shadow:0 0 20px rgba(255,255,255,0.6);
+}
+.premium-sticker{
+  display:inline-block;
+  background: gold;
+  color:black;
+  padding:7px 15px;
+  border-radius:12px;
+  font-weight:bold;
+  margin-left:10px;
+  animation: blinkSticker 1.5s infinite;
+}
+@keyframes blinkSticker{
+  0%,100%{opacity:1;}
+  50%{opacity:0.6;}
+}
+</style>
+</head>
+<body>
+<div class="panel">
+<h1>Premium Admin Panel <span class="premium-sticker">PREMIUM</span></h1>
+
+<!-- Store Info Edit -->
+<div class="info-edit">
+<h2>Edit Store Info</h2>
+<div id="infoInputs"></div>
+<button onclick="saveStoreInfo()">Save Info</button>
+</div>
+
+<!-- Submissions -->
+<div class="submissions">
+<h2>Member Submissions</h2>
+<div id="submissionsList"></div>
+</div>
+</div>
+
+<script>
+// Default store info
+let storeInfo = JSON.parse(localStorage.getItem("storeInfo")) || [
+  "500 DEPOSIT 300+200",
+  "160 CB HA",
+  "BANK ADD NO NEED",
+  "UPI WITHDRAWAL NO NEED OTP",
+  "PAYMENT UNDER 24 HOUR",
+  "AGAR KISIKO SLOT LANA HA DM KAR SAKTA HO"
+];
+
+// Render store info in inputs
+function renderInfoInputs(){
+  const container = document.getElementById("infoInputs");
+  container.innerHTML = "";
+  storeInfo.forEach((item,i)=>{
+    let input = document.createElement("input");
+    input.value = item;
+    input.id = "info_"+i;
+    container.appendChild(input);
+  });
+}
+renderInfoInputs();
+
+// Save edited store info
+function saveStoreInfo(){
+  let newInfo = [];
+  storeInfo.forEach((_,i)=>{
+    let val = document.getElementById("info_"+i).value;
+    newInfo.push(val);
+  });
+  storeInfo = newInfo;
+  localStorage.setItem("storeInfo", JSON.stringify(storeInfo));
+  alert("✅ Store info updated!");
+}
+
+// Load submissions
+function loadSubmissions(){
+  const container = document.getElementById("submissionsList");
+  let submissions = JSON.parse(localStorage.getItem("submissions")) || [];
+  container.innerHTML = "";
+  submissions.forEach((sub,i)=>{
+    let div = document.createElement("div");
+    div.className = "submission-item";
+    div.innerHTML = `
+      <span>${sub.username} | ${sub.amount} | ${sub.question}</span>
+      <div>
+        <button class="send-btn" onclick="sendTelegram('${sub.username}')">Send</button>
+        <button class="delete-btn" onclick="deleteSubmission(${i})">Delete</button>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+function deleteSubmission(index){
+  let submissions = JSON.parse(localStorage.getItem("submissions")) || [];
+  submissions.splice(index,1);
+  localStorage.setItem("submissions", JSON.stringify(submissions));
+  loadSubmissions();
+}
+
+// Send to Telegram (placeholder)
+function sendTelegram(username){
+  alert(`✅ Sending message to ${username} on Telegram...`);
+  // Example: window.open(`https://t.me/${username}`, '_blank');
+}
+
+loadSubmissions();
+</script>
+</body>
+</html>
